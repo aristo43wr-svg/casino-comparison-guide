@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roteiro para comparar cassinos em 10 minutos</title>
+<meta name="description" content="Roteiro prático de comparação: sete critérios objetivos, na ordem certa, para decidir entre duas casas.">
+<style>
+:root{--bg:#0f1115;--card:#171a20;--line:#262b34;--ink:#eaeef5;--mut:#939cab;--acc:#c9a24a;--ok:#5fbf8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:22px}
+.wrap{max-width:840px;margin:0 auto}
+h1{font:600 clamp(24px,3.4vw,33px)/1.2 Georgia,serif;margin:0 0 6px;letter-spacing:-.02em}
+.lede{color:var(--mut);margin:0 0 22px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{font:600 18px/1.3 Georgia,serif;margin:0 0 12px}
+.step{display:flex;gap:13px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#26200f;color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.step strong{display:block;margin-bottom:2px;font-size:15px}
+.step span{color:var(--mut);font-size:13.5px;display:block}
+input[type=range]{width:100%;accent-color:#5fbf8a;margin-top:10px}
+.score{margin-top:16px;padding:14px;background:#12151a;border:1px solid var(--line);border-radius:9px}
+.score b{font-size:19px;display:block;margin-bottom:4px}
+.score span{color:var(--mut);font-size:13.5px}
+footer{color:var(--mut);font-size:13px;margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Como comparar duas casas em 10 minutos</h1>
+  <p class="lede">Sete critérios, na ordem que realmente importa. O primeiro decide sozinho.</p>
+
+  <div class="card" id="steps"></div>
+
+  <div class="card">
+    <h2>Nota geral da casa (0–10)</h2>
+    <input id="rate" type="range" min="0" max="10" step="1" value="6">
+    <div class="score" id="score"></div>
+  </div>
+
+  <footer>
+    Guia geral de cassino online: <a href="https://salaodez.top/?utm_source=github&utm_medium=demo">salaodez.top</a>.
+  </footer>
+</div>
+<script>
+const STEPS = [
+  ['Autorização e documento', 'A casa aparece na lista oficial e mostra CNPJ. Reprovou aqui — não importa o resto.'],
+  ['Regras de saque', 'Prazo, valor mínimo e documentos. Se o saque é o problema nº 1, isso vem primeiro.'],
+  ['Rollover do bônus', 'Quantas vezes apostar o bônus. Acima de 30x, o bônus custa mais do que rende.'],
+  ['Mesma via para entrar e sair', 'Pix para depositar e Pix para sacar. Se não, desconfie.'],
+  ['Catálogo verificável', 'Provedores conhecidos e RTP declarado — não slots exclusivos sem auditoria.'],
+  ['Suporte que responde', 'Uma pergunta antes do depósito e o cronômetro na mão.'],
+  ['Taxas escondidas', 'Taxa de liberação é sinal de que o dinheiro não sai.'],
+];
+
+document.getElementById('steps').innerHTML = STEPS.map(([t, d], i) =>
+  `<div class="step"><div class="num">${i + 1}</div><div><strong>${t}</strong><span>${d}</span></div></div>`
+).join('');
+
+const rate = document.getElementById('rate');
+const score = document.getElementById('score');
+function draw() {
+  const v = Number(rate.value);
+  let verdict;
+  if (v <= 3) verdict = '<b style="color:#f07178">Não deposite</b>';
+  else if (v <= 6) verdict = '<b style="color:#d2a14a">Vale entender melhor antes</b>';
+  else if (v <= 8) verdict = '<b style="color:#5fbf8a">Casa aceitável</b>';
+  else verdict = '<b style="color:#5fbf8a">Casa boa pelos critérios</b>';
+  score.innerHTML = verdict + `<span>Nota ${v}/10 · comece com depósito pequeno e teste o saque antes de subir a aposta.</span>`;
+}
+rate.addEventListener('input', draw);
+draw();
+</script>
+</body>
+</html>
